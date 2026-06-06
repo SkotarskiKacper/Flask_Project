@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Comment{% endblock %}
+{% block header %}Comment on post {{post_id}}{% endblock %}
+
+{% block content %}
+
+<h3>Comment on post {{post_id}}</h3>
+
+<form method="post">
+
+    <input type="text"  maxlength="1024" name="content" placeholder="1024 characters max"/> 
+
+    <button type="submit">Upload</button>
+
+</form>
+
+{% endblock %}

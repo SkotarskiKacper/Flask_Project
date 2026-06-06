@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Upload{% endblock %}
+{% block header %}Upload{% endblock %}
+
+{% block content %}
+
+<h3>Create a Post</h3>
+
+<form method="post">
+
+    <input type="text" name="title" placeholder="Title"/>
+    <input type="text"  maxlength="1024" name="content" placeholder="1024 characters max"/> 
+    <input type="text"  maxlength="1024" name="tags" placeholder="tags separated by spaces"/>
+
+    <button type="submit">Upload</button>
+
+</form>
+
+{% endblock %}

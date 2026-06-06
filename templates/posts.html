@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Posts{% endblock %}
+{% block header %}posts{% endblock %}
+
+{% block content %}
+
+<form method="GET" action={{url_for("web.posts")}}>
+
+    <input type="text" name="search" placeholder="search by tags" value="{{search_query}}">
+    <input type="checkbox" name="show_removed" value=1 {% if show_removed %} checked {% endif %}>
+    <label>show removed</label>
+    <button type="submit">search</button>
+
+</form>
+
+{% if posts|length > 0 %}
+    {% for post in posts %}
+        {% if post["parent"] is none %}
+            <div class="Post" style="border: solid black; margin: 10px; padding: 10px; width: fit-content;">
+                
+                {% if post["removed"]==0 %}
+                    <h2>{{post["title"]}}</h2>
+                {% else %}
+                    <h2>[REMOVED]</h2>
+                {% endif %}
+
+                <a href={{url_for("web.user",user_id=post["poster_id"])}}>
+                    <h4>posted by: {{post["poster"]}}</h4>
+                </a>
+
+                <hr style="color: black;">
+                <a href={{url_for("web.post",post_id=post["post_id"])}} style="text-decoration: none; color: inherit;">
+
+                {% if post["removed"]==0 %}
+                    <h3>{{post["content"]}}</3>
+                {% else %}
+                    <h3>[REMOVED]</h3>
+                {% endif %}
+
+                </a>
+                <hr style="color: black;">
+                <small>id:{{post["post_id"]}} posted at {{post["created_at"]}}</small>
+
+            </div>
+        {% endif %}
+    {% endfor %}
+{% else %}
+
+    <h3>No posts found, check tag spelling</h3>
+
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}user {{user["username"]}}{% endblock %}
+{% block header %}user {{user["username"]}}{% endblock %}
+
+{% block content %}
+
+    <h3>user id: {{user["user_id"]}}</h3>
+    <h3>username: {{user["username"]}}</h3>
+    <h3>member since: {{user["joined_at"]}}</h3>
+
+    <a href={{url_for("web.posts",search="poster:"+user["username"])}}>user's posts</a>
+
+{% endblock %}

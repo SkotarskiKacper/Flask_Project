@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}post {{post["post_id"]}}{% endblock %}
+{% block header %}post {{post["post_id"]}}{% endblock %}
+
+{% block content %}
+    
+    {% if post["removed"]==0 %}
+        <h2>{{post["title"]}}</h2>
+    {% else %}
+        <h2>[REMOVED]</h2>
+    {% endif %}
+
+    <h3>posted by: <a href={{url_for("web.user",user_id=post["poster_id"])}}>{{post["poster"]}}</a></h3>
+    <hr style="color: black;">
+    <h4>Content:</h4>
+    
+    {% if post["removed"]==0 %}
+        <h4>{{post["content"]}}</h4>
+    {% else %}
+        <h4>[REMOVED]</h4>
+    {% endif %}
+    
+    <hr style="color: black;">
+    <h3>Tags:</h3>
+    <ul>
+    {% for tag in tags %}
+        <li>
+            <a href={{url_for("web.posts",search=tag)}}>{{tag}}</a>
+        </li>
+    {% endfor %}
+    </ul>
+    <hr style="color: black;">
+    <small>posted at {{post["created_at"]}}</small>
+
+    {% if post["removed"]==0 %}
+        {% if session["username"] %}
+            <a href={{url_for("web.comment",post_id=post["post_id"])}}>Comment</a>
+        {% endif %}
+
+        {% if session["username"]==post["poster"] %}
+            <a href={{url_for("web.edit",post_id=post["post_id"],is_comment=false)}}>Edit</a>
+            <a href={{url_for("web.delete",post_id=post["post_id"],is_comment=false)}}>Delete</a>
+        {% endif %}
+    {% endif %}
+
+    <h3>Comments: </h3>
+    {% for comment in comments %}
+
+        <div class="Post" style="border: solid black; margin: 10px; padding: 10px;">
+            <a href={{url_for("web.user",user_id=comment["poster_id"])}}>
+                <h4>{{comment["poster"]}}</h4>
+            </a>
+            <hr style="color: black;">
+            
+            {% if comment["removed"]==0 %}
+                <p>{{comment["content"]}}</p>
+                <hr style="color: black;">
+                {% if session["username"]==comment["poster"] %}
+                    <a href={{url_for("web.edit",post_id=comment["post_id"],is_comment=true)}}>Edit</a>
+                    <a href={{url_for("web.delete",post_id=comment["post_id"],is_comment=true)}}>Delete</a>
+                {% endif %}
+            {% else %}
+                <p>[REMOVED]</p>
+            {% endif %}
+
+            <small>posted at {{post["created_at"]}}</small>
+            <!--
+            {% if session["username"] %}
+                <a href={{url_for("web.comment",post_id=comment["post_id"])}}>Comment</a>
+            {% endif %}
+            -->
+        </div>
+
+    {% endfor %}
+
+{% endblock %}

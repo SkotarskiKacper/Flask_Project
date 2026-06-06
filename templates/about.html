@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block title %}About{% endblock %}
+{% block header %}About{% endblock %}
+
+{% block content %}
+
+    <h2>About</h2>
+    <h3>Hell Forum is a forum</h3>
+    <h3>As long as you dont post anything illegal, or cause harm ur free to do as thou wilt</h3>
+    
+    <hr style="color: black;">
+    
+    <h2>Searching posts by tags</h2>
+    <h3>Hell Forum has a tag system</h3>
+    <h3>posts can be searched by tags using the search bar on the 'posts' page</h3>
+    <h3>tags are to be separated by spaces, so for tags that are two words or longer, use "_"</h3>
+    <h3>to search for posts by username, use "poster:username"</h3>
+    <h3>example: "asking_for_advice computer technical poster:Xx_us3r_1337_xX"</h3>
+    <h3>will return Xx_us3r_1337_xX's posts that have tags: asking_for_advice, computer, technical</h3>
+    <h3>while you can create new tags when uploading or editing a post, it is encouraged to check for similar tags in the 'tags' page</h3>
+
+    <hr style="color: black;">
+
+    <h2>API</h2>
+    <h3>To pass authentication you need to provide your API authenticator in the "authenticator" header.</h3>
+    <h3>you can find your API authenticator on your account page</h3>
+    <h3>All API endpoints have a /api prefix</h3>
+    <h3>endpoints:</h3>
+    <ul>
+        <li>
+            <h4>/posts</h4>
+            <ul>
+                <li>
+                    <h4>GET: return posts</h4>
+                    <p>
+                    'tags' parameter can be used to search posts by tags, functions identical to the search bar on the 'Posts' page,
+                    cannot return removed posts    
+                    </p>
+                </li>
+                <li>
+                    <h4>POST: create post</h4>
+                    <p>
+                    pass post data in a json,
+                    
+                    {"title": "post title",
+                    "content": "post content",
+                    "sv_tags": "tag another_tag"}
+
+                    </p>
+                </li>
+                <li>
+                    <h4>PUT/PATCH: edit post</h4>
+                    <p>
+                    you can only edit your posts and comments,
+                    you can only edit posts and comment that were not removed,
+
+                    pass post id as 'id' parameter,
+                    pass post data in a json,
+
+                    {"title": "new title",
+                    "content": "new content",
+                    "tags": "new_tag another_new_tag"},
+
+                    skip a key-value pair to make no changes,
+                    "tags" and "title" will be skipped when editing comments
+
+                    </p>
+                </li>
+                <li>
+                    <h4>DELETE: delete post</h4>
+                    <p>
+                    pass post id as 'id' parameter,
+                    you can only delete your posts and comments
+                    </p>
+                </li>
+
+            </ul>
+
+        </li>
+        <li>
+            <h4>/users</h4>
+            <ul>
+                <li>
+                    <h4>GET: returns users</h4>
+                </li>
+            </ul>
+        </li>
+        <li>
+            <h4>/tags</h4>
+            <ul>
+                <li>
+                    <h4>GET: returns tags</h4>
+                </li>
+            </ul>
+        </li>
+    </ul>
+
+{% endblock %}

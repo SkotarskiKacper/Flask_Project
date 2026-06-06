@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block header %}Home{% endblock %}
+
+{% block content %}
+
+    <h2>Welcome to the Hell Forum</h2>
+    <h3>A place  where you come to get angry, and to make others angry</h3>
+
+    <hr style="color: black;">
+
+    <h3>Today's quote to argue about: </h3>
+    {% if quote %}
+        <h3>{{quote["q"]}}</h3>
+        <h4>{{quote["a"]}}</h4>
+    {% else %}
+        <h3>{{error}}</h3>
+        <h3>No quote for you, time to post about how much you hate this forum :)</h3>
+    {% endif %}
+
+    <hr style="color: black;">
+    
+    <h3>latest post:</h3>
+
+    <a href={{url_for("web.post",post_id=post["post_id"])}}>
+        <h2>{{post["title"]}}</h2>
+    </a>
+
+    <h3>posted by: <a href={{url_for("web.user",user_id=post["poster_id"])}}>{{post["poster"]}}</a></h3>
+    
+    <h3>{{post["content"]}}</h3>
+    
+
+{% endblock %}

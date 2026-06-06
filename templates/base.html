@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{% endblock %}</title>
+
+</head>
+
+<body>
+
+    <header>
+        
+        <h1>{% block header %}{% endblock %}</h1>
+        
+        <a class="HeaderLinks" href={{url_for('web.index')}} >Home</a>
+        <a class="HeaderLinks" href={{url_for('web.about')}} >About</a>
+        <a class="HeaderLinks" href={{url_for("web.posts")}}>Posts</a>
+        <a class="HeaderLinks" href={{url_for("web.users")}}>users</a>
+        <a class="HeaderLinks" href={{url_for("web.tags")}}>tags</a>
+        {% if session["username"] %}
+            <a class="HeaderLinks" href={{url_for("web.upload")}}>upload</a>
+            <a class="HeaderLinks" href={{url_for("web.account")}}>{{session["username"]}}</a>
+        {% else %}
+            <a class="HeaderLinks" href={{url_for("web.login")}}>Login</a>
+        {% endif %}
+
+    </header>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <ul class=flashes>
+            {% for category, message in messages %}
+            <li class="{{ category }}">{{ message }}</li>
+            {% endfor %}
+            </ul>
+        {% endif %}
+    {% endwith %}
+
+    <hr style="color: black;">
+
+    {% block content %}
+    {% endblock %}
+
+    <hr style="color: black;">
+
+    <footer>Always under construction...</footer>
+
+</body>
+
+</html>

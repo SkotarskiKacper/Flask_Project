@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Edit{% endblock %}
+{% block header %}Edit{% endblock %}
+
+{% block content %}
+
+{% if is_comment=="True" %}
+    <h3>Edit a Comment</h3>
+{% else %}
+    <h3>Edit a Post</h3>
+{% endif %}
+
+<form method="post">
+
+    <h4>leaving a field blank will make no changes</h4>
+
+    {% if is_comment=="False" %}
+        <h4>Edit title:</h4>
+        <input type="text" name="title" value="{{post['title']}}"/>
+        <h4>Edit tags:</h4>
+        <input type="text"  maxlength="1024" name="tags" value="{{post['sv_tags']}}"/>
+    {% endif %}
+
+    <h4>Edit content:</h4>
+    <input type="text"  maxlength="1024" name="content" value="{{post['content']}}"/> 
+
+    <button type="submit">Save changes</button>
+
+</form>
+
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Account{% endblock %}
+{% block header %}Account{% endblock %}
+
+{% block content %}
+
+<h4>API authenticator: {{authenticator}}</h4>
+
+<form method="POST" action={{url_for("web.logout")}}>
+    <button type="submit">logout</button>
+</form>
+
+<a href={url_for("web.posts",search="poster:"+username)}}>view posts</a>
+
+{% endblock %}
